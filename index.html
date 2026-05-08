@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Mother's Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+    background:#000;
+    color:white;
+}
+
+/* VIDEO BACKGROUND */
+
+.bg-video{
+    position:fixed;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+    filter:brightness(0.35);
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(to top,
+    rgba(0,0,0,0.95),
+    rgba(0,0,0,0.35));
+    z-index:-1;
+}
+
+/* REELS CONTAINER */
+
+.reels{
+    height:100vh;
+    overflow-y:scroll;
+    scroll-snap-type:y mandatory;
+}
+
+.slide{
+    height:100vh;
+    scroll-snap-align:start;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    position:relative;
+}
+
+/* CARD */
+
+.card{
+    width:100%;
+    max-width:430px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:30px;
+    padding:35px 28px;
+    box-shadow:0 15px 50px rgba(0,0,0,0.5);
+    animation:fadeUp 1s ease;
+}
+
+.small{
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:#ffc8d8;
+    font-size:11px;
+    margin-bottom:12px;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:56px;
+    margin-bottom:18px;
+    line-height:1.1;
+}
+
+p{
+    font-size:15px;
+    line-height:1.9;
+    color:#f3f3f3;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:28px;
+    padding:14px 30px;
+    border-radius:40px;
+    text-decoration:none;
+    background:linear-gradient(135deg,#ff4f8b,#ff80aa);
+    color:white;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(255,105,180,0.45);
+}
+
+/* SIDE ICONS */
+
+.icons{
+    position:absolute;
+    right:18px;
+    bottom:80px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    text-align:center;
+    font-size:28px;
+}
+
+.icons span{
+    display:block;
+    font-size:12px;
+    margin-top:5px;
+}
+
+/* FOOTER */
+
+.footer{
+    position:absolute;
+    bottom:20px;
+    left:18px;
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* FLOATING HEARTS */
+
+.hearts span{
+    position:fixed;
+    bottom:-100px;
+    font-size:24px;
+    animation:float 12s linear infinite;
+    opacity:0.5;
+}
+
+.hearts span:nth-child(1){left:10%;animation-delay:0s;}
+.hearts span:nth-child(2){left:25%;animation-delay:2s;}
+.hearts span:nth-child(3){left:40%;animation-delay:4s;}
+.hearts span:nth-child(4){left:55%;animation-delay:1s;}
+.hearts span:nth-child(5){left:70%;animation-delay:3s;}
+.hearts span:nth-child(6){left:85%;animation-delay:5s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) scale(0.5);
+        opacity:0;
+    }
+
+    50%{
+        opacity:0.6;
+    }
+
+    100%{
+        transform:translateY(-120vh) scale(1.4);
+        opacity:0;
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MUSIC BUTTON */
+
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:58px;
+    height:58px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:24px;
+    backdrop-filter:blur(10px);
+    z-index:999;
+    cursor:pointer;
+}
+
+/* SCROLLBAR */
+
+.reels::-webkit-scrollbar{
+    width:0;
+}
+
+</style>
+</head>
+<body>
+
+<!-- VIDEO -->
+<video autoplay muted loop class="bg-video">
+    <source src="your-video.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="your-song.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<!-- REELS -->
+<div class="reels">
+
+    <!-- SLIDE 1 -->
+    <section class="slide">
+        <div class="card">
+            <div class="small">Happy Mother's Day</div>
+            <h1>Dear Mom ❤️</h1>
+
+            <p>
+                Today is not just another day.
+                Today is about the woman who gave me life,
+                who stayed awake for me,
+                who prayed for me even when I forgot to pray for myself.
+                No matter how old I grow,
+                I will always remain your child.
+            </p>
+
+            <a href="#" class="btn">You Are My World</a>
+        </div>
+
+        <div class="icons">
+            <div>❤️<span>1.5M</span></div>
+            <div>💬<span>23K</span></div>
+            <div>📤<span>Share</span></div>
+        </div>
+
+        <div class="footer">@momlove</div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+        <div class="card">
+            <div class="small">A Message For You</div>
+            <h1>My First Home 🌸</h1>
+
+            <p>
+                Mom, your arms were the first place where I ever felt safe.
+                Your voice was the first comfort I ever knew.
+                Even now, whenever life becomes difficult,
+                one conversation with you makes everything feel lighter.
+            </p>
+        </div>
+
+        <div class="icons">
+            <div>💖<span>987K</span></div>
+            <div>💬<span>15K</span></div>
+            <div>📤<span>Share</span></div>
+        </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+        <div class="card">
+            <div class="small">Thank You</div>
+            <h1>Your Sacrifices ✨</h1>
+
+            <p>
+                Thank you for every sacrifice you made silently.
+                For every dream you postponed just to fulfill mine.
+                For every moment you smiled while hiding your own pain.
+                I may never fully repay everything you have done for me,
+                but I promise to always make you proud.
+            </p>
+        </div>
+
+        <div class="icons">
+            <div>🌷<span>2.1M</span></div>
+            <div>💬<span>31K</span></div>
+            <div>📤<span>Share</span></div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+        <div class="card">
+            <div class="small">My Hero</div>
+            <h1>Strongest Woman 💕</h1>
+
+            <p>
+                People talk about superheroes,
+                but my real superhero has always been you.
+                You carried responsibilities nobody noticed,
+                fought battles nobody saw,
+                and still managed to love everyone endlessly.
+            </p>
+
+            <a href="#" class="btn">My Inspiration</a>
+        </div>
+
+        <div class="icons">
+            <div>💞<span>1.8M</span></div>
+            <div>💬<span>19K</span></div>
+            <div>📤<span>Share</span></div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+        <div class="card">
+            <div class="small">Memories</div>
+            <h1>Every Little Thing 🥺</h1>
+
+            <p>
+                I still remember your little efforts —
+                asking if I ate food,
+                waiting for me late at night,
+                worrying when I was sick,
+                and celebrating even my smallest achievements.
+                Your love has always been pure and unconditional.
+            </p>
+        </div>
+
+        <div class="icons">
+            <div>🤍<span>1.2M</span></div>
+            <div>💬<span>12K</span></div>
+            <div>📤<span>Share</span></div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide">
+        <div class="card">
+            <div class="small">Final Message</div>
+            <h1>I Love You Mom ❤️</h1>
+
+            <p>
+                If I become even half the person you are,
+                I will consider my life successful.
+                Thank you for your love,
+                your patience,
+                your prayers,
+                and your endless care.
+                You are truly the best blessing in my life.
+                Happy Mother's Day ❤️
+            </p>
+
+            <a href="#" class="btn">Forever Grateful</a>
+        </div>
+
+        <div class="icons">
+            <div>❤️<span>3M</span></div>
+            <div>💬<span>45K</span></div>
+            <div>📤<span>Share</span></div>
+        </div>
+    </section>
+
+</div>
+
+<!-- FLOATING HEARTS -->
+
+<div class="hearts">
+    <span>❤️</span>
+    <span>💖</span>
+    <span>🌸</span>
+    <span>💕</span>
+    <span>✨</span>
+    <span>🤍</span>
+</div>
+
+<script>
+
+const music = document.getElementById("music");
+
+function toggleMusic(){
+
+    if(music.paused){
+        music.play();
+    }
+    else{
+        music.pause();
+    }
+}
+
+document.body.addEventListener('click',()=>{
+    music.play();
+},{once:true});
+
+</script>
+
+</body>
+</html>
